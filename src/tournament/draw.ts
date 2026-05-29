@@ -52,7 +52,7 @@ export function generateGroupGames(
       teamB,
       scoreA: null,
       scoreB: null,
-      label: `Группа ${group}: ${teamA} — ${teamB}`,
+      label: `Группа ${group}`,
     });
   }
 

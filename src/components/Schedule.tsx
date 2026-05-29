@@ -17,6 +17,14 @@ interface Props {
 
 type ExportKind = 'png' | 'pdf' | null;
 
+/** Подпись этапа в колонке sched-round (без дублирования команд в группе) */
+function getScheduleRoundLabel(g: Game): string {
+  if (g.round === 'group') {
+    return g.group === 'B' ? 'Группа Б' : 'Группа А';
+  }
+  return g.label;
+}
+
 function formatMatch(g: Game, exportKind: ExportKind) {
   const forPdf = exportKind === 'pdf';
   const reserved = !g.teamA || !g.teamB;
@@ -159,7 +167,7 @@ export function Schedule({ state }: Props) {
                 <span className="sched-match">
                   {formatMatch(g, exportKind)}
                 </span>
-                <span className="sched-round">{g.label}</span>
+                <span className="sched-round">{getScheduleRoundLabel(g)}</span>
               </li>
             );
           })}
