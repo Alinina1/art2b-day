@@ -1,6 +1,6 @@
 import type { CategoryId } from '../types';
 
-/** Команды из таблицы заявок на турнир ART2 B-DAY */
+/** Команды из таблицы заявок на турнир День рождения АРТ КВАДРАТА */
 export const PRE_REGISTERED_TEAMS: Record<CategoryId, readonly string[]> = {
   youth: [
     'ФК Уфа',

@@ -128,7 +128,7 @@ export function Schedule({ state }: Props) {
           .join(' ')}
       >
         <div className="capture-header">
-          <p className="capture-tag">ART2 B-DAY · Уфа</p>
+          <p className="capture-tag">День рождения АРТ КВАДРАТА · Уфа</p>
           <h2 className="capture-title">Порядок игр на площадке</h2>
           <p className="capture-meta">
             Начало турнира: {state.tournamentStartTime} · Плей-офф:{' '}

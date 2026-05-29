@@ -119,7 +119,7 @@ export default function App() {
         <div className="hero-bg" />
         <div className="hero-content">
           <p className="hero-tag">Уфа · Арт-квадрат</p>
-          <h1>ART2 B-DAY</h1>
+          <h1>День рождения АРТ КВАДРАТА</h1>
           <p className="hero-sub">
             Стритбол · турнирная сетка · две категории
           </p>

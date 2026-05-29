@@ -137,7 +137,7 @@ export function Bracket({ category, cat, appState, readOnly = false, onScore, on
         className={`bracket bracket-capture-root${exporting ? ' is-exporting' : ''}`}
       >
         <div className="capture-header" aria-hidden={!exporting}>
-          <p className="capture-tag">ART2 B-DAY · Уфа</p>
+          <p className="capture-tag">День рождения АРТ КВАДРАТА · Уфа</p>
           <h2 className="capture-title">{CATEGORY_LABELS[category]}</h2>
           <p className="capture-date">
             {formatTournamentDate(appState.tournamentDate)}

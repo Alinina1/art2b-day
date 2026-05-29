@@ -50,6 +50,6 @@ app.get(/^(?!\/api).*/, (_req, res) => {
 });
 
 app.listen(port, '0.0.0.0', () => {
-  console.log(`ART2 B-DAY: http://localhost:${port}`);
+  console.log(`День рождения АРТ КВАДРАТА: http://localhost:${port}`);
   console.log('Общие данные: data/tournament-state.json');
 });
