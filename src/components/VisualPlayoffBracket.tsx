@@ -50,6 +50,10 @@ interface MatchBoxProps {
   teamB: string | null | undefined;
   title: string;
   showNames?: boolean;
+  metaA?: string;
+  metaB?: string;
+  directA?: boolean;
+  directB?: boolean;
 }
 
 function MatchBox({
@@ -58,6 +62,10 @@ function MatchBox({
   teamB,
   title,
   showNames = true,
+  metaA,
+  metaB,
+  directA,
+  directB,
 }: MatchBoxProps) {
   const played = game && isPlayed(game);
   const wA = played && game!.scoreA! > game!.scoreB!;
@@ -69,8 +77,18 @@ function MatchBox({
   return (
     <div className={`vb-match${played && showNames ? ' vb-match-done' : ''}`}>
       <span className="vb-match-title">{title}</span>
-      <TeamSlot name={nA} winner={wA && showNames} />
-      <TeamSlot name={nB} winner={wB && showNames} />
+      <TeamSlot
+        name={nA}
+        meta={metaA}
+        direct={directA}
+        winner={wA && showNames}
+      />
+      <TeamSlot
+        name={nB}
+        meta={metaB}
+        direct={directB}
+        winner={wB && showNames}
+      />
       {score && <span className="vb-match-score">{score}</span>}
     </div>
   );
@@ -152,6 +170,8 @@ export function VisualPlayoffBracket({ cat }: Props) {
               teamA={firstA ?? hide(sf1?.teamA)}
               teamB={wQ1 ?? hide(sf1?.teamB)}
               title="ПФ 1"
+              metaA="1А"
+              directA
               showNames={showTeamNames}
             />
           </div>
@@ -161,6 +181,8 @@ export function VisualPlayoffBracket({ cat }: Props) {
               teamA={firstB ?? hide(sf2?.teamA)}
               teamB={wQ2 ?? hide(sf2?.teamB)}
               title="ПФ 2"
+              metaA="1Б"
+              directA
               showNames={showTeamNames}
             />
           </div>
