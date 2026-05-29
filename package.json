@@ -1,0 +1,27 @@
+{
+  "name": "art2b-day",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/index.js",
+    "preview": "npm run build && node server/index.js",
+    "share": "npm run build && node server/index.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "html-to-image": "^1.11.13",
+    "html2pdf.js": "^0.14.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5"
+  }
+}

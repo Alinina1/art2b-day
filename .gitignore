@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+*.local
+.idea
+data/tournament-state.json
+data/tournament-state.json.tmp
