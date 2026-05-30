@@ -46,11 +46,15 @@ function formatMatch(g: Game, exportKind: ExportKind) {
     return <span className="sched-tbd">Участники определятся позже</span>;
   }
 
+  const played = isPlayed(g);
+  const winnerA = played && g.scoreA! > g.scoreB!;
+  const winnerB = played && g.scoreB! > g.scoreA!;
+
   return (
     <>
-      {g.teamA ?? '—'}{' '}
-      <strong>{isPlayed(g) ? `${g.scoreA}:${g.scoreB}` : '—'}</strong>{' '}
-      {g.teamB ?? '—'}
+      <span className={winnerA ? 'winner' : undefined}>{g.teamA ?? '—'}</span>{' '}
+      <strong>{played ? `${g.scoreA}:${g.scoreB}` : '—'}</strong>{' '}
+      <span className={winnerB ? 'winner' : undefined}>{g.teamB ?? '—'}</span>
     </>
   );
 }

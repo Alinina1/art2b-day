@@ -908,8 +908,8 @@ body {
 
 .global-schedule li {
   display: grid;
-  grid-template-columns: 2.5rem 1fr;
-  grid-template-rows: auto auto;
+  grid-template-columns: 2.5rem auto 1fr;
+  grid-template-rows: auto auto auto;
   gap: 0.25rem 0.75rem;
   padding: 0.85rem 1rem;
   border-bottom: 1px solid var(--border);
@@ -918,7 +918,9 @@ body {
 
 .global-schedule .game-time {
   grid-column: 2;
+  grid-row: 1;
   font-size: 0.75rem;
+  justify-self: start;
 }
 
 @media (min-width: 640px) {
@@ -929,6 +931,8 @@ body {
 
   .global-schedule .game-time {
     grid-column: 2;
+    grid-row: auto;
+    justify-self: auto;
   }
 }
 
@@ -949,16 +953,27 @@ body {
   color: var(--green);
 }
 
+@media (max-width: 639px) {
+  .global-schedule li.done .sched-match .winner {
+    color: var(--green);
+    font-weight: 600;
+  }
+}
+
 .sched-num {
   font-family: var(--display);
   font-size: 1.5rem;
   color: var(--accent);
-  grid-row: span 2;
+  grid-column: 1;
+  grid-row: 1 / 4;
+  align-self: start;
 }
 
 @media (min-width: 640px) {
   .sched-num {
+    grid-column: auto;
     grid-row: auto;
+    align-self: auto;
   }
 }
 
@@ -967,21 +982,60 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--accent2);
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  text-align: right;
+}
+
+.global-schedule li:not(:has(.game-time)) .sched-cat {
+  grid-column: 2 / -1;
+}
+
+@media (min-width: 640px) {
+  .sched-cat {
+    grid-column: auto;
+    grid-row: auto;
+    justify-self: auto;
+    text-align: left;
+  }
+
+  .global-schedule li:not(:has(.game-time)) .sched-cat {
+    grid-column: auto;
+  }
 }
 
 .sched-match {
   font-weight: 500;
+  grid-column: 2 / -1;
+  grid-row: 2;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 640px) {
+  .sched-match {
+    grid-column: auto;
+    grid-row: auto;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
 }
 
 .sched-round {
   font-size: 0.75rem;
   color: var(--muted);
   grid-column: 2 / -1;
+  grid-row: 3;
 }
 
 @media (min-width: 640px) {
   .sched-round {
     grid-column: auto;
+    grid-row: auto;
     text-align: right;
   }
 }
@@ -1093,8 +1147,16 @@ body {
 }
 
 /* Visual playoff bracket */
-.visual-bracket {
+.visual-bracket-wrapper {
   margin-top: 2rem;
+}
+
+.visual-bracket-wrapper .bracket-actions {
+  margin-bottom: 0.75rem;
+}
+
+.visual-bracket {
+  margin-top: 0;
   padding: 1.25rem;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1224,7 +1286,27 @@ body {
   margin-top: 0.15rem;
 }
 
-.bracket-capture-root.is-exporting .visual-bracket-scroll {
+.bracket-capture-root.is-exporting .visual-bracket-scroll,
+.visual-bracket.is-exporting {
   overflow: visible;
+  width: max-content;
+  max-width: none;
+}
+
+.visual-bracket.is-exporting .visual-bracket-scroll {
+  overflow: visible;
+  width: max-content;
+  max-width: none;
+}
+
+.visual-bracket.is-exporting .visual-bracket-tree {
+  width: max-content;
+  min-width: 480px;
+}
+
+.visual-bracket.is-exporting .vb-team-name {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
 }
 

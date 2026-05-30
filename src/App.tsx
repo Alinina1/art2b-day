@@ -250,10 +250,6 @@ export default function App() {
         {tab === 'schedule' ? (
           <section>
             <h2>Порядок игр на площадке</h2>
-            <p className="hint">
-              Сначала все групповые, затем плей-ин, полуфиналы, матчи за 3-е и
-              финалы. Внутри этапа: юноши → мужчины → юноши…
-            </p>
             <Schedule state={state} />
           </section>
         ) : (
@@ -283,12 +279,13 @@ export default function App() {
               ? 'Нажмите ещё раз для удаления всех данных'
               : 'Очистить все данные'}
           </button>
-          <p className="storage-note">
-            {saveStatus === 'saving' && 'Сохранение на сервер…'}
-            {saveStatus === 'saved' &&
-              'Общая база на сервере — у всех одинаковые данные'}
-            {saveStatus === 'error' && 'Ошибка сохранения — проверьте, что сервер запущен'}
-          </p>
+          {(saveStatus === 'saving' || saveStatus === 'error') && (
+            <p className="storage-note">
+              {saveStatus === 'saving' && 'Сохранение на сервер…'}
+              {saveStatus === 'error' &&
+                'Ошибка сохранения — проверьте, что сервер запущен'}
+            </p>
+          )}
         </footer>
       )}
     </div>

@@ -1,4 +1,9 @@
-import type { CategoryState, Game } from '../types';
+import { useRef, useState } from 'react';
+import type { CategoryId, CategoryState, Game } from '../types';
+import {
+  downloadElementPng,
+  visualBracketPngFilename,
+} from '../utils/downloadBracketPng';
 import {
   allGroupGamesPlayed,
   computeStandings,
@@ -7,6 +12,7 @@ import {
 } from '../tournament/standings';
 
 interface Props {
+  category: CategoryId;
   cat: CategoryState;
 }
 
@@ -95,7 +101,33 @@ function MatchBox({
 }
 
 /** Графическая турнирная сетка плей-офф с переходами */
-export function VisualPlayoffBracket({ cat }: Props) {
+export function VisualPlayoffBracket({ category, cat }: Props) {
+  const captureRef = useRef<HTMLElement>(null);
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState<string | null>(null);
+
+  const handleExportPng = async () => {
+    const el = captureRef.current;
+    if (!el) return;
+
+    setExportError(null);
+    setExporting(true);
+
+    await new Promise<void>((resolve) => {
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+    });
+
+    try {
+      await downloadElementPng(el, visualBracketPngFilename(category), {
+        fitContent: true,
+      });
+    } catch {
+      setExportError('Не удалось создать изображение. Попробуйте ещё раз.');
+    } finally {
+      setExporting(false);
+    }
+  };
+
   if (!cat.drawn) return null;
 
   const showTeamNames =
@@ -128,10 +160,36 @@ export function VisualPlayoffBracket({ cat }: Props) {
   const wSf2 = hide(sf2 && isPlayed(sf2) ? getWinner(sf2) : null);
 
   return (
-    <section className="visual-bracket" aria-label="Графическая сетка плей-офф">
-      <h3 className="visual-bracket-heading">Сетка плей-офф</h3>
+    <div className="visual-bracket-wrapper">
+      <div className="bracket-actions">
+        <button
+          type="button"
+          className="btn btn-secondary"
+          onClick={handleExportPng}
+          disabled={exporting}
+        >
+          {exporting ? 'Создание PNG…' : 'Скачать сетку в PNG'}
+        </button>
+        {exportError && (
+          <p className="export-error" role="alert">
+            {exportError}
+          </p>
+        )}
+      </div>
 
-      <div className="visual-bracket-scroll">
+      <section
+        ref={captureRef}
+        className={[
+          'visual-bracket',
+          exporting ? 'is-exporting' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+        aria-label="Графическая сетка плей-офф"
+      >
+        <h3 className="visual-bracket-heading">Сетка плей-офф</h3>
+
+        <div className="visual-bracket-scroll">
         <div className="visual-bracket-tree">
           <div className="vb-col-label vb-col-label-1">Вход</div>
           <div className="vb-col-label vb-col-label-2">Полуфинал</div>
@@ -208,6 +266,7 @@ export function VisualPlayoffBracket({ cat }: Props) {
           </div>
         </div>
       </div>
-    </section>
+      </section>
+    </div>
   );
 }

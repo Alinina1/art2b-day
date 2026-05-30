@@ -164,7 +164,7 @@ export function Bracket({ category, cat, appState, readOnly = false, onScore, on
           </div>
         </div>
 
-        <VisualPlayoffBracket cat={cat} />
+        <VisualPlayoffBracket category={category} cat={cat} />
       </div>
     </div>
   );
